@@ -36,6 +36,11 @@ if [ -z "$S3_ENDPOINT" ]; then
   aws_args=""
 else
   aws_args="--endpoint-url $S3_ENDPOINT"
+
+  # By default, the AWS CLI adds a checksum trailer to each upload. Some
+  # S3-compatible providers reject it with "x-amz-content-sha256 must be
+  # UNSIGNED-PAYLOAD, or a valid sha256 value".
+  export AWS_REQUEST_CHECKSUM_CALCULATION="${AWS_REQUEST_CHECKSUM_CALCULATION:-when_required}"
 fi
 
 
